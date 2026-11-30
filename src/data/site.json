@@ -160,7 +160,7 @@
         "tag": "TypeScript",
         "image": "/herramientas/cutlinks.webp",
         "description": "Acortador de enlaces gratuito. Pega una URL larga y devuelve una corta, lista para compartir. Sin registro, sin anuncios y sin espera.",
-        "url": "https://cutlinks.vercel.app/",
+        "url": "https://cutlink.ibarguen-dev.com/",
         "codeUrl": "",
         "cta": "Abrir",
         "badges": ["Gratis", "Sin registro"],
