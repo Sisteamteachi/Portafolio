@@ -1,0 +1,289 @@
+{
+  "brand": {
+    "name": "SistemTeach",
+    "logoMark": "ST",
+    "tagline": "Producto digital & automatización"
+  },
+  "seo": {
+    "title": "SistemTeach — Diseño web, apps y automatizaciones",
+    "description": "Estudio de producto digital: diseñamos webs, apps y automatizaciones para que tu negocio escale y tu equipo deje de perder tiempo en tareas repetitivas.",
+    "image": "/og-image.jpg",
+    "locale": "es_ES",
+    "keywords": [
+      "diseño web",
+      "desarrollo web",
+      "aplicaciones móviles",
+      "automatización",
+      "e-commerce",
+      "Astro",
+      "n8n"
+    ]
+  },
+  "nav": {
+    "links": [
+      { "label": "Inicio", "href": "#inicio" },
+      { "label": "Qué hacemos", "href": "#servicios" },
+      { "label": "Proyectos", "href": "/proyectos" },
+      { "label": "Herramientas", "href": "/herramientas" },
+      { "label": "Equipo", "href": "/equipo" },
+      { "label": "Contacto", "href": "#contacto" }
+    ],
+    "cta": { "label": "Hablemos", "href": "#contacto" },
+    "menuOpenLabel": "Abrir menú",
+    "menuCloseLabel": "Cerrar menú"
+  },
+  "hero": {
+    "badge": "Disponible para nuevos proyectos",
+    "titleTop": "Construimos",
+    "typedWords": [
+      "webs que venden",
+      "apps que retienen",
+      "automatizaciones que liberan tiempo"
+    ],
+    "titleBottom": "para hacer crecer tu negocio.",
+    "description": "Somos un estudio de producto digital. Diseñamos interfaces, programamos aplicaciones web y móviles y automatizamos los procesos que se comen el día a tu equipo. Un solo equipo, de la idea al deploy.",
+    "highlights": [
+      "Entrega en semanas, no en meses",
+      "Código limpio y documentado",
+      "Te enseñamos a usarlo sin nosotros"
+    ],
+    "primaryCta": { "label": "Empezar un proyecto", "href": "#contacto" },
+    "secondaryCta": { "label": "Ver qué hacemos", "href": "#servicios" },
+    "codePanel": {
+      "fileName": "automatizacion.ts",
+      "lines": [
+        "// flujo: lead -> CRM -> Notion -> Slack",
+        "const flujo = await n8n.trigger('nuevo-lead');",
+        "",
+        "await crm.create({ ...lead, score: 0.8 });",
+        "await slack.notify('#ventas', resumen);",
+        "",
+        "return flujo.status;  // ✅ automatizado"
+      ]
+    },
+    "floatingTags": [
+      { "label": "Sitios web", "icon": "layout" },
+      { "label": "Apps móviles", "icon": "phone" },
+      { "label": "Automatización", "icon": "workflow" }
+    ]
+  },
+  "marquee": {
+    "items": [
+      "Astro",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Tailwind",
+      "n8n",
+      "Make",
+      "Supabase",
+      "Flutter",
+      "React Native",
+      "Figma"
+    ]
+  },
+  "services": {
+    "eyebrow": "// qué hacemos",
+    "title": "Todo lo que tu producto necesita",
+    "description": "Si se puede dibujar, programar o automatizar, lo hacemos. Un solo proveedor del concepto a la puesta en producción.",
+    "items": [
+      {
+        "icon": "layout",
+        "title": "Diseño web",
+        "description": "Interfaces pensadas para convertir. Landing pages, e-commerce y sistemas de diseño consistentes que tu equipo pueda mantener.",
+        "tags": ["UI/UX", "Design system", "Figma"]
+      },
+      {
+        "icon": "code",
+        "title": "Desarrollo web",
+        "description": "Sitios y plataformas rápidos, optimizados para SEO y construidos sobre Astro, React o Next.js. Sin plugins eternos.",
+        "tags": ["Astro", "Next.js", "Headless CMS"]
+      },
+      {
+        "icon": "phone",
+        "title": "Apps móviles",
+        "description": "Aplicaciones iOS y Android con la misma base de código. Publicamos en las tiendas y dejamos las actualizaciones automatizadas.",
+        "tags": ["React Native", "Flutter", "Store Connect"]
+      },
+      {
+        "icon": "workflow",
+        "title": "Automatizaciones",
+        "description": "Conectamos tus herramientas para que los datos se muevan solos: n8n, Make, webhooks, tareas programadas y avisos.",
+        "tags": ["n8n", "Make", "Webhooks"]
+      },
+      {
+        "icon": "plug",
+        "title": "APIs e integraciones",
+        "description": "Conectamos tu CRM, ERP, facturación y mensajería con una API limpia y documentada para cada integrator.",
+        "tags": ["REST", "GraphQL", "Supabase"]
+      },
+      {
+        "icon": "shield",
+        "title": "Mantenimiento",
+        "description": "Monitoreo, actualizaciones, backups y mejoras continuas. Tu producto no se queda quieto cuando entregamos.",
+        "tags": ["Monitoreo", "CI/CD", "Backups"]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "// proyectos",
+    "title": "Trabajos que ya están en producción",
+    "description": "No son conceptos ni maquetas: son tiendas y productos funcionando en internet, con clientes reales compr detrás. Cada tarjeta lleva a su sitio en vivo.",
+    "items": [
+      {
+        "title": "Coppola",
+        "category": "Tienda online",
+        "year": "2026",
+        "url": "https://tienda-coppola.vercel.app/",
+        "domain": "tienda-coppola.vercel.app",
+        "image": "/proyectos/coppola-hero.jpg",
+        "summary": "Tienda online de cosméticos aclarantes y despigmentantes con pedido directo por WhatsApp.",
+        "description": "COPÓLA es distribuidor autorizado en Colombia de las cremas y jabones Caro White y Carotone. Construimos una tienda de una sola página, pensada para vender: catálogo con precios en pesos, fichas de producto, galería y cierre de pedido por WhatsApp con el mensaje ya redactado. Todo en Astro, estático y desplegado en Vercel, así que carga en un instante y no hay servidor que mantener.",
+        "tags": ["Astro", "Tailwind", "E-commerce", "WhatsApp", "Vercel"],
+        "deliverables": [
+          "Diseño UI/UX e identidad visual de marca",
+          "Catálogo con precios, stock y fichas de producto",
+          "Integración de pedidos y soporte por WhatsApp",
+          "SEO, tiempo de carga y despliegue automatizado"
+        ]
+      }
+    ]
+  },
+  "tools": {
+    "eyebrow": "// herramientas gratis",
+    "title": "Utilidades que te llevas gratis",
+    "description": "Herramientas que hemos construido en ratos libres. Sin cuentas, sin asteriscos y sin letra pequeña: úsalas como quieras. Si te sirven, el código es tuyo.",
+    "items": [
+      {
+        "name": "Cutlinks",
+        "tag": "TypeScript",
+        "image": "/herramientas/cutlinks.webp",
+        "description": "Acortador de enlaces gratuito. Pega una URL larga y devuelve una corta, lista para compartir. Sin registro, sin anuncios y sin espera.",
+        "url": "https://cutlinks.vercel.app/",
+        "codeUrl": "",
+        "cta": "Abrir",
+        "badges": ["Gratis", "Sin registro"],
+        "available": true
+      },
+      {
+        "name": "Hestia",
+        "tag": "Python",
+        "image": "/herramientas/Hestia.webp",
+        "description": "Organizador de archivos de escritorio: descarga el audio y el vídeo de YouTube y convierte documentos de Word a PDF y al revés, todo en una sola aplicación.",
+        "url": "",
+        "codeUrl": "",
+        "cta": "Descargar",
+        "badges": ["Gratis", "Escritorio"],
+        "available": false
+      },
+      {
+        "name": "PizzaSurvave",
+        "tag": "Python",
+        "image": "/herramientas/pizzaSurvave.webp",
+        "description": "Juego de supervivencia ambientado en un mundo apocalíptico. Se distribuye en GitHub Releases con instalador para Windows y el código abierto por delante.",
+        "url": "https://github.com/ibarguen-dev/Pizza-Survivor/releases/tag/0.1.0",
+        "codeUrl": "https://github.com/ibarguen-dev/Pizza-Survivor",
+        "cta": "Descargar",
+        "badges": ["Gratis", "Código abierto"],
+        "available": true
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "// el equipo",
+    "title": "Dos personas, todo el stack",
+    "description": "Somos un equipo pequeño a propósito: hablas directamente con quien diseña y con quien programa, sin intermediarios y sin cuentas pendientes.",
+    "members": [
+      {
+        "name": "Juan Esteban Torres",
+        "initials": "JT",
+        "role": "Fullstack · Backend",
+        "location": "Antioquia, Colombia",
+        "bio": "Técnico en desarrollo de software fullstack con foco en backend. Construyo aplicaciones que resuelven problemas reales, de la idea al despliegue. Mi día a día es el de automatizar procesos, integrar sistemas y mover funcionalidades de programas antiguos a la nube.",
+        "stack": ["Python", "TypeScript", "Java", "Nest", "PostgreSQL", "Angular", "Astro"],
+        "web": "https://www.ibarguen-dev.com/",
+        "github": "https://github.com/ibarguen-dev",
+        "linkedin": "https://www.linkedin.com/in/ibarguen-dev/",
+        "email": "jt158161@gmail.com",
+        "available": true
+      },
+      {
+        "name": "Pablo",
+        "initials": "P",
+        "role": "Fullstack · Backend",
+        "location": "Antioquia, Colombia",
+        "bio": "Soy un desarrollador web apasionado y creativo, siempre buscando formas innovadoras de ampliar mis horizontes. Mi especialidad es la creación de aplicaciones web dinámicas y de alto impacto con React y Angular, además de ofrecer soluciones de backend con NodeJS. ",
+        "stack": ["Angular", "Astro", "Blender", "React Native", "TypeScript"],
+        "web": "https://www.pablojara.com/",
+        "github": "https://github.com/PabloGiraldo96",
+        "linkedin": "https://www.linkedin.com/in/pablogiraldo96/",
+        "email": "",
+        "available": true
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      { "value": 120, "suffix": "+", "label": "Proyectos entregados" },
+      { "value": 98, "suffix": "%", "label": "Clientes que repiten" },
+      { "value": 40, "suffix": "+", "label": "Automatizaciones activas" },
+      { "value": 3, "suffix": " años", "label": "Construyendo productos" }
+    ]
+  },
+  "process": {
+    "eyebrow": "// proceso",
+    "title": "Cómo trabajamos",
+    "description": "Un proceso corto y visible. Sabes qué pasa en cada momento y nunca tewolves persiguiendo una entrega.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Descubrimiento",
+        "description": "Una sesión para entender tu negocio, tus números y dónde se está perdiendo el tiempo. Sale un alcance con precio cerrado."
+      },
+      {
+        "number": "02",
+        "title": "Diseño",
+        "description": "Wireframes y prototipo navegable antes de escribir código. Validamos las decisiones contigo, con tu cliente real en mente."
+      },
+      {
+        "number": "03",
+        "title": "Construcción",
+        "description": "Desarrollo por sprints de dos semanas con demo al final de cada uno. Ves el producto avanzar, no un informe de estado."
+      },
+      {
+        "number": "04",
+        "title": "Lanzamiento",
+        "description": "Publicación, analítica, formación y handover con documentación. Y si lo necesitas, seguimos funcionando contigo."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "// contacto",
+    "title": "Cuéntanos qué quieres automatizar",
+    "description": "Respondemos en menos de 24 horas hábiles. Si hay fit, te proponemos una sesión de 30 minutos sin compromiso.",
+    "email": "hola@sistemteach.dev",
+    "whatsapp": "+57 311 699 2321",
+    "whatsappUrl": "https://wa.me/573116992321",
+    "location": "Remoto · Serving LATAM & Europe",
+    "socials": [
+      { "label": "GitHub", "href": "https://github.com" },
+      { "label": "LinkedIn", "href": "https://linkedin.com" },
+      { "label": "X", "href": "https://x.com" }
+    ]
+  },
+  "footer": {
+    "text": "Diseño web, aplicaciones y automatizaciones para negocios que quieren escalar.",
+    "links": [
+      { "label": "Inicio", "href": "#inicio" },
+      { "label": "Qué hacemos", "href": "#servicios" },
+      { "label": "Proyectos", "href": "/proyectos" },
+      { "label": "Herramientas", "href": "/herramientas" },
+      { "label": "Equipo", "href": "/equipo" },
+      { "label": "Proceso", "href": "#proceso" },
+      { "label": "Contacto", "href": "#contacto" }
+    ],
+    "copyright": "© 2026 SistemTeach. Todos los derechos reservados.",
+    "builtWith": "Construido con Astro"
+  }
+}

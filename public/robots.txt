@@ -1,0 +1,8 @@
+# robots.txt — SistemTeach
+# Todo el sitio es público y puede indexarse.
+
+User-agent: *
+Allow: /
+
+# El sitemap se genera en build desde src/pages/sitemap.xml.ts
+Sitemap: https://sistemteach.dev/sitemap.xml

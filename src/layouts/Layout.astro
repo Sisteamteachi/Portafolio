@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+import { site } from '../data';
+import Seo from '../components/Seo.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Bloques extra de datos estructurados (schema.org) de la página. */
+	jsonLd?: Record<string, unknown>[];
+	/** Permite excluir la página del índice (p. ej. la 404). */
+	index?: boolean;
+}
+
+const { title, description, jsonLd = [], index = true } = Astro.props;
+
+const seoTitle = title ?? site.seo.title;
+const seoDescription = description ?? site.seo.description;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#040706" />
+
+		<Seo
+			title={seoTitle}
+			description={seoDescription}
+			path={path}
+			index={index}
+			jsonLd={jsonLd}
+		/>
+
+		<title>{seoTitle}</title>
+		<meta name="description" content={seoDescription} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!--
+			Las fuentes se cargan sin bloquear el pintado: con media="print" la
+			navegador las descarga en segundo plano y solo las aplica al terminar.
+			Si no, una conexión lenta deja la pantalla en negro y el loader
+			de arranque no podría mostrarse nunca.
+		-->
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+			media="print"
+			onload="this.media='all'"
+		/>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+			/>
+		</noscript>
+
+		<!--
+			El loader solo aparece si la carga se alarga más de loadDelay ms.
+			Va antes de las hojas de estilo a propósito: así se ejecuta de
+			inmediato y el temporizador empieza a contar desde el primer byte.
+		-->
+		<script is:inline define:vars={{ loadDelay: 700 }}>
+			(function () {
+				var root = document.documentElement;
+				var timer = setTimeout(function () {
+					root.classList.add('is-loading');
+				}, loadDelay);
+
+				function hide() {
+					clearTimeout(timer);
+					root.classList.remove('is-loading');
+					root.classList.add('is-done');
+				}
+
+				window.addEventListener('load', function () {
+					// Un respiro para que se vea el 100% antes de salir.
+					setTimeout(hide, 320);
+				});
+
+				// Red de seguridad: si algún recurso se queda colgado, no dejamos
+				// al usuario atrapado detrás del loader.
+				setTimeout(hide, 12000);
+			})();
+		</script>
+	</head>
+	<body class="relative min-h-screen overflow-x-hidden bg-void text-zinc-100 antialiased">
+		<!-- Loader de arranque -->
+		<div id="loader" class="loader" aria-hidden="true">
+			<div class="loader__grid"></div>
+			<div class="loader__scan"></div>
+			<div class="loader__box">
+				<div class="loader__brand">
+					<span class="loader__mark">{site.brand.logoMark}</span>
+					<div>
+						<p class="loader__name">{site.brand.name}</p>
+						<p class="loader__tag">{site.brand.tagline}</p>
+					</div>
+				</div>
+
+				<div class="loader__bar">
+					<span class="loader__fill"></span>
+				</div>
+
+				<div class="loader__meta">
+					<span class="loader__status">iniciando</span>
+					<span class="loader__pct">0%</span>
+				</div>
+			</div>
+		</div>
+
+		<div id="page">
+			<slot />
+		</div>
+
+		<!-- Barra de progreso y mensajes del loader -->
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				var fill = document.querySelector('.loader__fill');
+				var pct = document.querySelector('.loader__pct');
+				var status = document.querySelector('.loader__status');
+
+				var steps = [
+					'iniciando',
+					'cargando estilos',
+					'compilando scripts',
+					'montando interfaz'
+				];
+				var progress = 0;
+				var index = 0;
+
+				function setProgress(value) {
+					progress = Math.max(progress, Math.min(100, value));
+					if (fill) fill.style.width = progress + '%';
+					if (pct) pct.textContent = Math.round(progress) + '%';
+				}
+
+				// Avance "optimista": nunca retrocede y nunca llega al 100%
+				// hasta que la página está realmente lista.
+				setInterval(function () {
+					if (!root.classList.contains('is-loading')) return;
+
+					var rest = 100 - progress;
+					if (rest > 12) {
+						setProgress(progress + Math.max(0.4, (rest - 10) * 0.07));
+					}
+
+					index = (index + 1) % steps.length;
+					if (status) status.textContent = steps[index];
+				}, 190);
+
+				window.addEventListener('load', function () {
+					setProgress(100);
+					if (status) status.textContent = 'listo';
+				});
+			})();
+		</script>
+	</body>
+</html>

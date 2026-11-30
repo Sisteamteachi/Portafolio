@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data';
+---
+
+<Layout
+	title={`Página no encontrada — ${site.brand.name}`}
+	description="La página que buscas no existe o ha cambiado de sitio."
+	index={false}
+>
+	<!-- Fondo global: retícula + grano -->
+	<div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+		<div class="absolute inset-0 grid-bg radial-fade"></div>
+		<div class="absolute inset-0 noise opacity-[0.035] mix-blend-overlay"></div>
+	</div>
+
+	<Cursor />
+	<Nav />
+
+	<main class="relative z-10 flex min-h-[80vh] items-center">
+		<div class="mx-auto w-full max-w-7xl px-6 py-32 lg:px-8">
+			<p class="font-mono text-xs tracking-[0.2em] text-neon uppercase">// error 404</p>
+
+			<h1
+				class="glitch mt-4 font-display text-[clamp(4rem,18vw,11rem)] leading-[0.9] tracking-[-0.04em] text-zinc-50"
+				data-text="404"
+			>
+				404
+			</h1>
+
+			<p class="mt-6 max-w-lg text-base leading-relaxed text-mist sm:text-lg">
+				Esta página no existe o ha cambiado de sitio. Puede que el enlace que
+				buscabas estuviera mal escrito.
+			</p>
+
+			<div class="mt-10 flex flex-wrap items-center gap-3">
+				<a
+					href="/"
+					data-magnetic
+					data-cursor="Volver"
+					class="group inline-flex items-center gap-2 rounded-full bg-neon px-7 py-4 font-medium text-void transition-colors duration-300 hover:bg-neon-soft"
+				>
+					Volver al inicio
+					<Icon
+						name="arrow"
+						size={18}
+						class="transition-transform duration-300 group-hover:translate-x-1"
+					/>
+				</a>
+				<a
+					href="/proyectos"
+					data-cursor="Ver"
+					class="inline-flex items-center gap-2 rounded-full border border-line px-7 py-4 font-medium text-zinc-200 transition-colors duration-300 hover:border-neon/50 hover:text-neon"
+				>
+					Ver proyectos
+				</a>
+			</div>
+		</div>
+	</main>
+
+	<Footer class="relative z-10" />
+
+	<script>
+		import '../scripts/main';
+	</script>
+</Layout>

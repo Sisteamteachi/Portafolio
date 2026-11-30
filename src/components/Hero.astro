@@ -1,0 +1,192 @@
+---
+import { site } from '../data';
+import Icon from './Icon.astro';
+import { highlightLine } from '../utils/highlight';
+
+const { hero } = site;
+const codeLines = hero.codePanel.lines.map((line) => highlightLine(line));
+---
+
+<section id="inicio" class="relative isolate pt-28 pb-16 sm:pt-36 lg:pt-40 lg:pb-28">
+	<div class="hero-glow pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[46rem]" aria-hidden="true"></div>
+
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+			<!-- ── Columna de texto ───────────────────────────── -->
+			<div class="hero-content lg:col-span-7">
+				<span
+					data-hero="badge"
+					class="inline-flex items-center gap-2.5 rounded-full border border-neon/25 bg-neon/8 px-4 py-2 font-mono text-xs tracking-wide text-neon"
+				>
+					<span class="relative flex size-2">
+						<span
+							class="absolute inline-flex size-full animate-ping rounded-full bg-neon opacity-60"
+						></span>
+						<span class="relative inline-flex size-2 rounded-full bg-neon"></span>
+					</span>
+					{hero.badge}
+				</span>
+
+				<h1
+					class="mt-7 font-display text-[clamp(2.5rem,6.6vw,4.75rem)] leading-[0.98] tracking-[-0.03em] text-zinc-50"
+				>
+					<span class="block">
+						<span data-chars class="inline-block">
+							{
+								hero.titleTop.split('').map((char) =>
+									char === ' ' ? (
+										<span>&nbsp;</span>
+									) : (
+										<span data-char class="inline-block">{char}</span>
+									)
+								)
+							}
+						</span>
+					</span>{' '}
+					<span class="mt-1.5 block text-neon">
+						<span data-typewriter data-words={JSON.stringify(hero.typedWords)}
+							>{hero.typedWords[0]}</span
+						><span class="caret"></span>
+					</span>{' '}
+					<span class="glitch mt-1.5 block" data-text={hero.titleBottom}>{hero.titleBottom}</span>
+				</h1>
+
+				<p
+					data-hero="description"
+					class="mt-7 max-w-xl text-base leading-relaxed text-mist sm:text-lg"
+				>
+					{hero.description}
+				</p>
+
+				<ul data-hero="highlights" class="mt-8 flex flex-col gap-2.5">
+					{
+						hero.highlights.map((item) => (
+							<li class="flex items-center gap-3 text-sm text-zinc-300">
+								<span class="grid size-5 shrink-0 place-items-center rounded-full border border-neon/30 bg-neon/10 text-neon">
+									<Icon name="check" size={12} />
+								</span>
+								{item}
+							</li>
+						))
+					}
+				</ul>
+
+				<div data-hero="ctas" class="mt-10 flex flex-wrap items-center gap-3">
+					<a
+						href={hero.primaryCta.href}
+						data-magnetic
+						data-cursor="Vamos"
+						class="group inline-flex items-center gap-2 rounded-full bg-neon px-7 py-4 font-medium text-void transition-colors duration-300 hover:bg-neon-soft"
+					>
+						{hero.primaryCta.label}
+						<Icon
+							name="arrow"
+							size={18}
+							class="transition-transform duration-300 group-hover:translate-x-1"
+						/>
+					</a>
+					<a
+						href={hero.secondaryCta.href}
+						data-cursor="Ver más"
+						class="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-4 font-medium text-zinc-200 transition-colors duration-300 hover:border-neon/50 hover:text-neon"
+					>
+						{hero.secondaryCta.label}
+					</a>
+				</div>
+			</div>
+
+			<!-- ── Panel de código ────────────────────────────── -->
+			<div class="hero-panel relative lg:col-span-5">
+				<div
+					data-float
+					class="absolute -top-7 -left-4 z-10 hidden items-center gap-2 rounded-xl border border-line bg-panel/90 px-3.5 py-2.5 text-xs text-zinc-200 backdrop-blur-xl lg:inline-flex"
+				>
+					<Icon name="phone" size={15} class="text-neon" />
+					{hero.floatingTags[1]?.label}
+				</div>
+
+				<div
+					data-float
+					data-float-delay="0.6"
+					class="absolute top-1/2 -right-4 z-10 hidden items-center gap-2 rounded-xl border border-line bg-panel/90 px-3.5 py-2.5 text-xs text-zinc-200 backdrop-blur-xl lg:inline-flex"
+				>
+					<Icon name="workflow" size={15} class="text-neon" />
+					{hero.floatingTags[2]?.label}
+				</div>
+
+				<div
+					data-float
+					data-float-delay="1.2"
+					class="absolute -bottom-10 -left-6 z-10 hidden items-center gap-2 rounded-xl border border-line bg-panel/90 px-3.5 py-2.5 text-xs text-zinc-200 backdrop-blur-xl lg:inline-flex"
+				>
+					<Icon name="layout" size={15} class="text-neon" />
+					{hero.floatingTags[0]?.label}
+				</div>
+
+				<div
+					data-panel
+					class="relative overflow-hidden rounded-2xl border border-line bg-panel/80 shadow-glow backdrop-blur-xl"
+				>
+					<div class="flex items-center justify-between border-b border-line px-5 py-4">
+						<div class="flex items-center gap-2.5">
+							<span class="size-2.5 rounded-full bg-neon/70"></span>
+							<span class="font-mono text-xs text-zinc-300">{hero.codePanel.fileName}</span>
+						</div>
+						<span class="font-mono text-[10px] tracking-[0.18em] text-neon uppercase">en vivo</span>
+					</div>
+
+					<pre
+						class="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-[1.75] text-zinc-300"
+					>
+						<code>
+							{
+								codeLines.map((line) => (
+									<span class="block" set:html={line || '&nbsp;'} />
+								))
+							}
+						</code>
+					</pre>
+
+					<div
+						class="flex items-center justify-between border-t border-line bg-void/40 px-5 py-3 font-mono text-[10px] tracking-wide text-mist uppercase"
+					>
+						<span>proceso #4821</span>
+						<span class="text-neon">ejecutándose</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Indicador de scroll -->
+	<div
+		data-scroll-cue
+		class="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
+	>
+		<span class="font-mono text-[10px] tracking-[0.25em] text-mist uppercase">scroll</span>
+		<span class="relative block h-10 w-px overflow-hidden bg-line">
+			<span class="absolute inset-x-0 top-0 h-4 animate-scroll-cue bg-neon"></span>
+		</span>
+	</div>
+</section>
+
+<style>
+	@keyframes scroll-cue {
+		0% {
+			transform: translateY(-100%);
+		}
+		100% {
+			transform: translateY(250%);
+		}
+	}
+
+	.animate-scroll-cue {
+		animation: scroll-cue 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.animate-scroll-cue {
+			animation: none;
+		}
+	}
+</style>

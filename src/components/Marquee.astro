@@ -1,0 +1,22 @@
+---
+import { site } from '../data';
+
+const { marquee } = site;
+// El track se desplaza -50%, así que la lista va duplicada.
+const items = [...marquee.items, ...marquee.items];
+---
+
+<section class="border-y border-line bg-carbon/40 py-6" aria-hidden="true">
+	<div class="marquee">
+		<div class="marquee__track">
+			{
+				items.map((item) => (
+					<span class="flex items-center gap-8 px-8 font-mono text-sm whitespace-nowrap text-mist">
+						{item}
+						<span class="size-1.5 rounded-full bg-neon/60" />
+					</span>
+				))
+			}
+		</div>
+	</div>
+</section>

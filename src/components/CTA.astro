@@ -1,0 +1,99 @@
+---
+import { site } from '../data';
+import Icon from './Icon.astro';
+
+const { contact } = site;
+---
+
+<section id="contacto" class="relative py-24 lg:py-32">
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div
+			data-reveal
+			class="relative isolate overflow-hidden rounded-3xl border border-neon/25 bg-neon/5 p-8 sm:p-12 lg:p-16"
+		>
+			<div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+			<div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+				<div>
+					<p class="font-mono text-xs tracking-[0.2em] text-neon uppercase">{contact.eyebrow}</p>
+					<h2
+						class="glitch mt-4 font-display text-4xl leading-[1.05] tracking-tight text-zinc-50 sm:text-5xl"
+						data-text={contact.title}
+					>
+						{contact.title}
+					</h2>
+					<p class="mt-5 max-w-md text-base leading-relaxed text-mist sm:text-lg">
+						{contact.description}
+					</p>
+				</div>
+
+				<div class="flex flex-col gap-4">
+					<a
+						href={`mailto:${contact.email}`}
+						data-cursor="Escríbenos"
+						class="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-void/60 px-6 py-5 transition-colors duration-300 hover:border-neon/50"
+					>
+						<span class="flex items-center gap-4">
+							<Icon name="mail" size={22} class="shrink-0 text-neon" />
+							<span>
+								<span class="block font-mono text-[10px] tracking-[0.18em] text-mist uppercase"
+									>Email</span
+								>
+								<span class="mt-1 block font-display text-lg text-zinc-50">{contact.email}</span>
+							</span>
+						</span>
+						<Icon
+							name="arrow"
+							size={20}
+							class="shrink-0 text-mist transition-transform duration-300 group-hover:translate-x-1 group-hover:text-neon"
+						/>
+					</a>
+
+					<a
+						href={contact.whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						data-cursor="Escríbenos"
+						class="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-void/60 px-6 py-5 transition-colors duration-300 hover:border-neon/50"
+					>
+						<span class="flex items-center gap-4">
+							<Icon name="phone" size={22} class="shrink-0 text-neon" />
+							<span>
+								<span class="block font-mono text-[10px] tracking-[0.18em] text-mist uppercase"
+									>WhatsApp</span
+								>
+								<span class="mt-1 block font-display text-lg text-zinc-50">{contact.whatsapp}</span>
+							</span>
+						</span>
+						<Icon
+							name="arrow"
+							size={20}
+							class="shrink-0 text-mist transition-transform duration-300 group-hover:translate-x-1 group-hover:text-neon"
+						/>
+					</a>
+
+					<div class="flex items-center gap-3 pt-1">
+						<Icon name="pin" size={16} class="text-neon/70" />
+						<span class="font-mono text-xs text-mist">{contact.location}</span>
+					</div>
+
+					<div class="flex flex-wrap gap-2 pt-1">
+						{
+							contact.socials.map((social) => (
+								<a
+									href={social.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									data-cursor="Abrir"
+									class="rounded-full border border-line px-4 py-2 font-mono text-xs text-mist transition-colors duration-300 hover:border-neon/50 hover:text-neon"
+								>
+									{social.label}
+								</a>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

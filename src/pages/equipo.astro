@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Team from '../components/Team.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import { site } from '../data';
+
+const base = (Astro.site?.toString() ?? 'https://sistemteach.dev').replace(/\/+$/, '');
+
+/** Datos estructurados: migas de pan + las personas del equipo. */
+const jsonLd = [
+	{
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Inicio', item: `${base}/` },
+			{ '@type': 'ListItem', position: 2, name: 'Equipo', item: `${base}/equipo` }
+		]
+	},
+	{
+		'@type': 'ItemList',
+		name: `Equipo de ${site.brand.name}`,
+		numberOfItems: site.team.members.length,
+		itemListElement: site.team.members.map((member, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			item: {
+				'@type': 'Person',
+				name: member.name,
+				jobTitle: member.role,
+				description: member.bio,
+				url: member.web || `${base}/equipo`,
+				worksFor: { '@id': `${base}/#organization` },
+				knowsAbout: member.stack,
+				...(member.email ? { email: member.email } : {}),
+				...(member.location ? { address: { '@type': 'PostalAddress', addressLocality: member.location } } : {})
+			}
+		}))
+	}
+];
+---
+
+<Layout
+	title={`El equipo — ${site.brand.name} | Desarrolladores`}
+	description={site.team.description}
+	jsonLd={jsonLd}
+>
+	<!-- Fondo global: retícula + grano -->
+	<div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+		<div class="absolute inset-0 grid-bg radial-fade"></div>
+		<div class="absolute inset-0 noise opacity-[0.035] mix-blend-overlay"></div>
+	</div>
+
+	<Cursor />
+	<Nav />
+
+	<main class="relative z-10">
+		<Team />
+		<CTA />
+	</main>
+
+	<Footer class="relative z-10" />
+
+	<script>
+		import '../scripts/main';
+	</script>
+</Layout>

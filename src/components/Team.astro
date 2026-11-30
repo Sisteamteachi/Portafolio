@@ -1,0 +1,106 @@
+---
+import { site } from '../data';
+import Icon from './Icon.astro';
+
+const { team } = site;
+
+const socials = [
+	{ key: 'web', label: 'Web', icon: 'sparkles' },
+	{ key: 'github', label: 'GitHub', icon: 'code' },
+	{ key: 'linkedin', label: 'LinkedIn', icon: 'terminal' },
+	{ key: 'email', label: 'Email', icon: 'mail' }
+] as const;
+---
+
+<section id="equipo" class="relative pt-32 pb-24 sm:pt-36 lg:pt-40 lg:pb-32">
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div class="max-w-2xl">
+			<p data-reveal class="font-mono text-xs tracking-[0.2em] text-neon uppercase">
+				{team.eyebrow}
+			</p>
+			<h1
+				data-reveal
+				class="glitch mt-4 font-display text-4xl leading-[1.05] tracking-tight text-zinc-50 sm:text-5xl lg:text-6xl"
+				data-text={team.title}
+			>
+				{team.title}
+			</h1>
+			<p data-reveal class="mt-6 text-base leading-relaxed text-mist sm:text-lg">
+				{team.description}
+			</p>
+		</div>
+
+		<div class="mt-16 grid gap-6 lg:grid-cols-2">
+			{
+				team.members.map((member) => (
+					<article
+						data-reveal
+						class="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/40 p-7 transition-colors duration-300 hover:border-neon/35 sm:p-9"
+					>
+						<div class="flex items-start gap-5">
+							<span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-neon font-mono text-xl font-bold tracking-tight text-void shadow-glow-sm">
+								{member.initials}
+							</span>
+
+							<div class="min-w-0">
+								<h2 class="font-display text-2xl tracking-tight text-zinc-50">
+									{member.name}
+								</h2>
+								<p class="mt-1 font-mono text-xs tracking-widest text-neon uppercase">
+									{member.role}
+								</p>
+								{member.location && (
+									<p class="mt-2.5 flex items-center gap-2 text-sm text-mist">
+										<Icon name="pin" size={14} class="shrink-0 text-neon/70" />
+										{member.location}
+									</p>
+								)}
+							</div>
+						</div>
+
+						{member.available && (
+							<span class="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-neon/25 bg-neon/8 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-neon">
+								<span class="relative flex size-1.5">
+									<span class="absolute inline-flex size-full animate-ping rounded-full bg-neon opacity-60" />
+									<span class="relative inline-flex size-1.5 rounded-full bg-neon" />
+								</span>
+								Disponible para trabajar
+							</span>
+						)}
+
+						<p class="mt-6 text-sm leading-relaxed text-mist sm:text-base">{member.bio}</p>
+
+						{member.stack.length > 0 && (
+							<ul class="mt-7 flex flex-wrap gap-2">
+								{member.stack.map((tech) => (
+									<li class="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-mist">
+										{tech}
+									</li>
+								))}
+							</ul>
+						)}
+
+						<div class="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-7">
+							{socials.map((social) => {
+								const value = member[social.key];
+
+								return value ? (
+									<a
+										href={social.key === 'email' ? `mailto:${value}` : value}
+										target={social.key === 'email' ? undefined : '_blank'}
+										rel={social.key === 'email' ? undefined : 'noopener noreferrer'}
+										data-cursor="Abrir"
+										class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-xs text-mist transition-colors duration-300 hover:border-neon/50 hover:text-neon"
+									>
+										<Icon name={social.icon} size={14} />
+										{social.label}
+									</a>
+								) : null;
+							})}
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

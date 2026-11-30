@@ -1,0 +1,124 @@
+---
+/**
+ * Metadatos de SEO y datos estructurados.
+ *
+ * Se usa en `Layout.astro`, así que todas las páginas los heredan. Las
+ * páginas pueden pasar bloques extra de JSON-LD con la prop `jsonLd`.
+ */
+import { site } from '../data';
+
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	type?: 'website' | 'article';
+	/** Permite excluir la página del índice (p. ej. la 404). */
+	index?: boolean;
+	/** Bloques adicionales de schema.org que se añaden al grafo. */
+	jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, path, type = 'website', index = true, jsonLd = [] } = Astro.props;
+
+const base = (Astro.site?.toString() ?? 'https://sistemteach.dev').replace(/\/+$/, '');
+const canonical = `${base}${path}`;
+const ogImage = `${base}${site.seo.image}`;
+const imageAlt = `${site.brand.name} — ${site.brand.tagline}`;
+
+const organization = {
+	'@type': 'Organization',
+	'@id': `${base}/#organization`,
+	name: site.brand.name,
+	url: `${base}/`,
+	logo: { '@type': 'ImageObject', url: ogImage },
+	image: ogImage,
+	description: site.seo.description,
+	slogan: site.brand.tagline,
+	email: site.contact.email,
+	areaServed: 'Worldwide',
+	knowsAbout: site.services.items.map((service) => service.title),
+	hasOfferCatalog: {
+		'@type': 'OfferCatalog',
+		name: 'Servicios',
+		itemListElement: site.services.items.map((service, index) => ({
+			'@type': 'Offer',
+			position: index + 1,
+			itemOffered: {
+				'@type': 'Service',
+				name: service.title,
+				description: service.description
+			}
+		}))
+	}
+};
+
+const website = {
+	'@type': 'WebSite',
+	'@id': `${base}/#website`,
+	url: `${base}/`,
+	name: site.brand.name,
+	description: site.seo.description,
+	inLanguage: site.seo.locale.split('_')[0],
+	publisher: { '@id': `${base}/#organization` }
+};
+
+const webPage = {
+	'@type': 'WebPage',
+	'@id': `${canonical}#webpage`,
+	url: canonical,
+	name: title,
+	description,
+	inLanguage: site.seo.locale.split('_')[0],
+	isPartOf: { '@id': `${base}/#website` },
+	about: { '@id': `${base}/#organization` }
+};
+
+const graph = [organization, website, webPage, ...jsonLd];
+
+// Escapamos "<" para que el JSON no pueda cerrar la etiqueta <script>.
+const jsonLdText = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+	/</g,
+	'\\u003c'
+);
+---
+
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="alternate" type="application/rss+xml" title={site.brand.name} href="/rss.xml" />
+
+<meta
+	name="robots"
+	content={
+		index
+			? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+			: 'noindex, follow'
+	}
+/>
+<meta name="author" content={site.brand.name} />
+<meta name="keywords" content={site.seo.keywords.join(', ')} />
+<meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-title" content={site.brand.name} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.brand.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content={site.seo.locale} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Datos estructurados -->
+<script type="application/ld+json" set:html={jsonLdText} />

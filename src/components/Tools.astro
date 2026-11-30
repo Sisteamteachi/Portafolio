@@ -1,0 +1,100 @@
+---
+import { site } from '../data';
+import Icon from './Icon.astro';
+
+const { tools } = site;
+---
+
+<section id="herramientas" class="relative pt-32 pb-24 sm:pt-36 lg:pt-40 lg:pb-32">
+	<div class="mx-auto max-w-7xl px-6 lg:px-8">
+		<div class="max-w-2xl">
+			<p data-reveal class="font-mono text-xs tracking-[0.2em] text-neon uppercase">
+				{tools.eyebrow}
+			</p>
+			<h1
+				data-reveal
+				class="glitch mt-4 font-display text-4xl leading-[1.05] tracking-tight text-zinc-50 sm:text-5xl lg:text-6xl"
+				data-text={tools.title}
+			>
+				{tools.title}
+			</h1>
+			<p data-reveal class="mt-6 text-base leading-relaxed text-mist sm:text-lg">
+				{tools.description}
+			</p>
+		</div>
+
+		<div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+			{
+				tools.items.map((tool) => (
+					<article
+						data-reveal
+						class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/40 transition-colors duration-300 hover:border-neon/40"
+					>
+						<div class="relative overflow-hidden border-b border-line bg-void">
+							<img
+								src={tool.image}
+								alt={`Captura de ${tool.name}`}
+								loading="lazy"
+								decoding="async"
+								class="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+							/>
+							<span class="absolute top-4 left-4 rounded-full bg-void/85 px-3 py-1 font-mono text-[11px] text-neon backdrop-blur">
+								{tool.tag}
+							</span>
+							{!tool.available && (
+								<span class="absolute top-4 right-4 rounded-full border border-line bg-void/85 px-3 py-1 font-mono text-[10px] tracking-widest text-mist uppercase backdrop-blur">
+									Próximamente
+								</span>
+							)}
+						</div>
+
+						<div class="flex flex-1 flex-col p-6">
+							<h2 class="font-display text-2xl tracking-tight text-zinc-50">{tool.name}</h2>
+							<p class="mt-3 flex-1 text-sm leading-relaxed text-mist">{tool.description}</p>
+
+							<ul class="mt-5 flex flex-wrap gap-2">
+								{tool.badges.map((badge) => (
+									<li class="rounded-full border border-neon/25 bg-neon/8 px-3 py-1 font-mono text-[11px] text-neon">
+										{badge}
+									</li>
+								))}
+							</ul>
+
+							<div class="mt-6 flex flex-wrap items-center gap-2">
+								{tool.available && tool.url ? (
+									<a
+										href={tool.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-cursor="Abrir"
+										class="inline-flex items-center gap-2 rounded-full bg-neon px-5 py-2.5 text-sm font-medium text-void transition-colors duration-300 hover:bg-neon-soft"
+									>
+										{tool.cta}
+										<Icon name="arrow" size={15} />
+									</a>
+								) : (
+									<span class="rounded-full border border-line px-5 py-2.5 text-sm text-mist">
+										Disponible muy pronto
+									</span>
+								)}
+
+								{tool.codeUrl && (
+									<a
+										href={tool.codeUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-cursor="Código"
+										class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-zinc-200 transition-colors duration-300 hover:border-neon/50 hover:text-neon"
+									>
+										<Icon name="code" size={15} />
+										Código
+									</a>
+								)}
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
