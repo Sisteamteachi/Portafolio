@@ -207,19 +207,6 @@
         "linkedin": "https://www.linkedin.com/in/ibarguen-dev/",
         "email": "jt158161@gmail.com",
         "available": true
-      },
-      {
-        "name": "Pablo",
-        "initials": "P",
-        "role": "Fullstack · Backend",
-        "location": "Antioquia, Colombia",
-        "bio": "Soy un desarrollador web apasionado y creativo, siempre buscando formas innovadoras de ampliar mis horizontes. Mi especialidad es la creación de aplicaciones web dinámicas y de alto impacto con React y Angular, además de ofrecer soluciones de backend con NodeJS. ",
-        "stack": ["Angular", "Astro", "Blender", "React Native", "TypeScript"],
-        "web": "https://www.pablojara.com/",
-        "github": "https://github.com/PabloGiraldo96",
-        "linkedin": "https://www.linkedin.com/in/pablogiraldo96/",
-        "email": "",
-        "available": true
       }
     ]
   },
