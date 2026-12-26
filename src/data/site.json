@@ -25,7 +25,6 @@
       { "label": "Qué hacemos", "href": "#servicios" },
       { "label": "Proyectos", "href": "/proyectos" },
       { "label": "Herramientas", "href": "/herramientas" },
-      { "label": "Equipo", "href": "/equipo" },
       { "label": "Contacto", "href": "#contacto" }
     ],
     "cta": { "label": "Hablemos", "href": "#contacto" },
@@ -76,9 +75,7 @@
       "Node.js",
       "Tailwind",
       "n8n",
-      "Make",
       "Supabase",
-      "Flutter",
       "React Native",
       "Figma"
     ]
@@ -163,7 +160,7 @@
         "url": "https://cutlink.ibarguen-dev.com/",
         "codeUrl": "",
         "cta": "Abrir",
-        "badges": ["Gratis", "Sin registro"],
+        "badges": ["Gratis", "En línea"],
         "available": true
       },
       {
@@ -178,15 +175,15 @@
         "available": false
       },
       {
-        "name": "PizzaSurvave",
-        "tag": "Python",
-        "image": "/herramientas/pizzaSurvave.webp",
-        "description": "Juego de supervivencia ambientado en un mundo apocalíptico. Se distribuye en GitHub Releases con instalador para Windows y el código abierto por delante.",
-        "url": "https://github.com/ibarguen-dev/Pizza-Survivor/releases/tag/0.1.0",
-        "codeUrl": "https://github.com/ibarguen-dev/Pizza-Survivor",
-        "cta": "Descargar",
-        "badges": ["Gratis", "Código abierto"],
-        "available": true
+        "name":"Hermes CV",
+        "tag":"TypeScript",
+        "image":"/herramientas/Hermes_CV.webp",
+        "url":"https://cv.ibarguen-dev.com/",
+        "codeUrl":"",
+        "description":"Generador de CV en línea: crea tu currículum en minutos, elige entre varias plantillas y descárgalo en PDF listo para enviar.",
+        "cta":"Abrir",
+        "badges": ["Gratis", "En línea"],
+        "available": true 
       }
     ]
   },
@@ -252,7 +249,7 @@
     "email": "hola@sistemteach.dev",
     "whatsapp": "+57 311 699 2321",
     "whatsappUrl": "https://wa.me/573116992321",
-    "location": "Remoto · Serving LATAM & Europe",
+    "location": "Remoto · Serving LATAM ",
     "socials": [
       { "label": "GitHub", "href": "https://github.com" },
       { "label": "LinkedIn", "href": "https://linkedin.com" },
