@@ -11,11 +11,9 @@ const pathname = Astro.url.pathname;
 		<div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
 			<div>
 				<div class="flex items-center gap-2.5">
-					<span
+					<img src={brand.logoMark} alt="logo"
 						class="grid size-9 place-items-center rounded-lg bg-neon font-mono text-[13px] font-bold tracking-tight text-void"
-					>
-						{brand.logoMark}
-					</span>
+					/>
 					<span class="font-display text-lg font-semibold tracking-tight text-zinc-50">
 						{brand.name}
 					</span>
