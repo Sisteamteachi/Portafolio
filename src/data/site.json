@@ -246,14 +246,12 @@
     "eyebrow": "// contacto",
     "title": "Cuéntanos qué quieres automatizar",
     "description": "Respondemos en menos de 24 horas hábiles. Si hay fit, te proponemos una sesión de 30 minutos sin compromiso.",
-    "email": "hola@sistemteach.dev",
-    "whatsapp": "+57 311 699 2321",
-    "whatsappUrl": "https://wa.me/573116992321",
+    "email": "ibarguendev@gmail.com",
+    "whatsapp": "+57 300 225 6208",
+    "whatsappUrl": "https://wa.me/573002256208",
     "location": "Remoto · Serving LATAM ",
     "socials": [
-      { "label": "GitHub", "href": "https://github.com" },
-      { "label": "LinkedIn", "href": "https://linkedin.com" },
-      { "label": "X", "href": "https://x.com" }
+      { "label": "GitHub", "href": "https://github.com/orgs/Sisteamteachi/dashboard" }
     ]
   },
   "footer": {
