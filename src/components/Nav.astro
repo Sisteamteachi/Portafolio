@@ -10,11 +10,7 @@ const pathname = Astro.url.pathname;
 	<div class="mx-auto max-w-7xl px-6 lg:px-8">
 		<div class="nav-bar flex items-center justify-between py-5 transition-all duration-300 ease-out">
 			<a href="/" class="group flex items-center gap-2.5" data-cursor="Ir al inicio">
-				<span
-					class="grid size-9 place-items-center rounded-lg bg-neon font-mono text-[13px] font-bold tracking-tight text-void transition-transform duration-300 group-hover:-rotate-6"
-				>
-					{brand.logoMark}
-				</span>
+				<img src={brand.logoMark} alt="logo" class="grid size-9 place-items-center rounded-lg  font-mono text-[13px] font-bold tracking-tight  duration-300 group-hover:-rotate-6">
 				<span class="font-display text-lg font-semibold tracking-tight text-zinc-50">
 					{brand.name}
 				</span>

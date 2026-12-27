@@ -1,11 +1,11 @@
 {
   "brand": {
-    "name": "SistemTeach",
-    "logoMark": "ST",
+    "name": "SystemTeach",
+    "logoMark": "/favicon.svg",
     "tagline": "Producto digital & automatización"
   },
   "seo": {
-    "title": "SistemTeach — Diseño web, apps y automatizaciones",
+    "title": "SystemTeach — Diseño web, apps y automatizaciones",
     "description": "Estudio de producto digital: diseñamos webs, apps y automatizaciones para que tu negocio escale y tu equipo deje de perder tiempo en tareas repetitivas.",
     "image": "/og-image.jpg",
     "locale": "es_ES",
@@ -179,7 +179,7 @@
         "tag":"TypeScript",
         "image":"/herramientas/Hermes_CV.webp",
         "url":"https://cv.ibarguen-dev.com/",
-        "codeUrl":"",
+        "codeUrl":"https://github.com/Sisteamteachi/Hermes-CV",
         "description":"Generador de CV en línea: crea tu currículum en minutos, elige entre varias plantillas y descárgalo en PDF listo para enviar.",
         "cta":"Abrir",
         "badges": ["Gratis", "En línea"],
@@ -251,7 +251,7 @@
     "whatsappUrl": "https://wa.me/573002256208",
     "location": "Remoto · Serving LATAM ",
     "socials": [
-      { "label": "GitHub", "href": "https://github.com/orgs/Sisteamteachi/dashboard" }
+      { "label": "GitHub", "href": "https://github.com/orgs/Sisteamteachi/" }
     ]
   },
   "footer": {
@@ -265,7 +265,7 @@
       { "label": "Proceso", "href": "#proceso" },
       { "label": "Contacto", "href": "#contacto" }
     ],
-    "copyright": "© 2026 SistemTeach. Todos los derechos reservados.",
+    "copyright": "© 2026 SystemTeach. Todos los derechos reservados.",
     "builtWith": "Construido con Astro"
   }
 }
