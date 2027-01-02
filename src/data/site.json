@@ -144,6 +144,23 @@
           "Integración de pedidos y soporte por WhatsApp",
           "SEO, tiempo de carga y despliegue automatizado"
         ]
+      },
+      {
+        "title": "Pluton",
+        "category": "Generador de CV",
+        "year": "2026",
+        "url": "https://pluton-demo.vercel.app/",
+        "domain": "pluton-demo.vercel.app/",
+        "image": "/proyectos/coppola-hero.png",
+        "summary": "Administrador de inventario y analisis de ventas",
+        "description": "Pluton es administrador de inventario y analisis de ventas, que permite a los usuarios gestionar su inventario y analizar sus ventas de manera eficiente. La aplicación ofrece una interfaz intuitiva y fácil de usar, con funcionalidades como la gestión de productos, seguimiento de ventas, generación de informes y análisis de datos. Pluton está diseñado para ayudar a los usuarios a optimizar su negocio y tomar decisiones informadas basadas en datos precisos.",
+        "tags": ["Angular", "TypeScript", "Nestjs"],
+        "deliverables": [
+          "Diseño UI/UX y prototipo navegable",
+          "Generación de CV en línea con varias plantillas",
+          "Descarga de CV en PDF listo para enviar",
+          "Código abierto en GitHub"
+        ]
       }
     ]
   },
@@ -209,10 +226,7 @@
   },
   "stats": {
     "items": [
-      { "value": 120, "suffix": "+", "label": "Proyectos entregados" },
-      { "value": 98, "suffix": "%", "label": "Clientes que repiten" },
-      { "value": 40, "suffix": "+", "label": "Automatizaciones activas" },
-      { "value": 3, "suffix": " años", "label": "Construyendo productos" }
+     
     ]
   },
   "process": {
@@ -261,11 +275,10 @@
       { "label": "Qué hacemos", "href": "#servicios" },
       { "label": "Proyectos", "href": "/proyectos" },
       { "label": "Herramientas", "href": "/herramientas" },
-      { "label": "Equipo", "href": "/equipo" },
       { "label": "Proceso", "href": "#proceso" },
       { "label": "Contacto", "href": "#contacto" }
     ],
-    "copyright": "© 2026 SystemTeach. Todos los derechos reservados.",
+    "copyright": "© 2027 SystemTeach. Todos los derechos reservados.",
     "builtWith": "Construido con Astro"
   }
 }
